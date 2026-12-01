@@ -16,5 +16,11 @@ input_config_hpp = custom_target(
 s2c_headers_dep = s2c_proj.get_variable('s2c_headers_dep')
 
 secretGiver = executable('SecretGiver', sources + [input_config_hpp],
+						include_directories: includes,
+                         dependencies: s2c_headers_dep,
+                         install: true)
+                         
+secretGiverTest = executable('testMain', testSources + [input_config_hpp],
+						include_directories: includes,
                          dependencies: s2c_headers_dep,
                          install: true)
